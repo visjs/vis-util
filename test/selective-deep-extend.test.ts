@@ -95,6 +95,29 @@ describe("selectiveDeepExtend", function (): void {
         copied: { nested: { prop: "source", another: "source" } },
       });
     });
+
+    it("deep → null", function (): void {
+      const target = {
+        ignored: null,
+        merged: null,
+      };
+      const source = Object.freeze({
+        ignored: { nested: { prop: "source" } },
+        merged: { nested: { prop: "source" }, another: "source" },
+        copied: { nested: { prop: "source" } },
+      });
+      const copied = selectiveDeepExtend(["merged", "copied"], target, source);
+
+      expect(copied, "They should be the same instance.").to.equal(target);
+      expect(
+        copied,
+        "The selected properties of the objects should be deeply merged",
+      ).to.deep.equal({
+        ignored: null,
+        merged: { nested: { prop: "source" }, another: "source" },
+        copied: { nested: { prop: "source" } },
+      });
+    });
   });
 
   describe("arrays", function (): void {

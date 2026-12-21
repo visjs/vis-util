@@ -261,7 +261,7 @@ export function selectiveDeepExtend(
     const prop = props[p];
     if (Object.prototype.hasOwnProperty.call(b, prop)) {
       if (b[prop] && b[prop].constructor === Object) {
-        if (a[prop] === undefined) {
+        if (a[prop] === undefined || a[prop] === null) {
           a[prop] = {};
         }
         if (a[prop].constructor === Object) {
@@ -314,7 +314,7 @@ export function selectiveNotDeepExtend(
     } // In exclusion list, skip
 
     if (b[prop] && b[prop].constructor === Object) {
-      if (a[prop] === undefined) {
+      if (a[prop] === undefined || a[prop] === null) {
         a[prop] = {};
       }
       if (a[prop].constructor === Object) {
