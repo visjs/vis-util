@@ -274,6 +274,22 @@ describe("util", function () {
       expect(a.sub.notInTarget).to.equal(true); // copied!
     });
 
+    it("replaces null with an object in selectiveNotDeepExtend()", function () {
+      var a = { nullInTarget: null, excluded: null };
+      var b = {
+        nullInTarget: { sub: { enabled: true } },
+        excluded: { enabled: true },
+      };
+
+      selectiveNotDeepExtend(["excluded"], a, b);
+
+      expect(a).to.deep.equal({
+        nullInTarget: { sub: { enabled: true } },
+        excluded: null,
+      });
+      expect(a.nullInTarget).to.not.equal(b.nullInTarget); // copied, not shared
+    });
+
     it("performs selectiveNotDeepExtend() as advertized with deletion", function () {
       var a = this.a;
       var b = this.b;
