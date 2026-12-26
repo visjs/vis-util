@@ -211,7 +211,7 @@
     "component-emitter": "2.0.0",
     "cross-env": "10.1.0",
     "git-authors-cli": "1.0.54",
-    "happy-dom": "15.11.7",
+    "happy-dom": "21.0.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
     "oxfmt": "0.83.0",
