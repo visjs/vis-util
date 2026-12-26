@@ -201,6 +201,7 @@ export function fillIfDefined<T extends object>(
  * @param target - The target object to copy to.
  * @param source - The source object from which to copy properties.
  * @returns The target object.
+ * @deprecated Use Object.assign directly. This alias will be removed in a future release.
  */
 export const extend = Object.assign;
 
@@ -445,7 +446,13 @@ export function getType(object: unknown): string {
   return type;
 }
 
+/**
+ * @deprecated Use [...arr, newValue] directly. This alias will be removed in a future release.
+ */
 export function copyAndExtendArray<T>(arr: readonly T[], newValue: T): T[];
+/**
+ * @deprecated Use [...arr, newValue] directly. This alias will be removed in a future release.
+ */
 export function copyAndExtendArray<A, V>(
   arr: readonly A[],
   newValue: V,
@@ -455,6 +462,7 @@ export function copyAndExtendArray<A, V>(
  * @param arr - First part.
  * @param newValue - The value to be aadded into the array.
  * @returns A new array with all items from arr and newValue (which is last).
+ * @deprecated Use [...arr, newValue] directly. This alias will be removed in a future release.
  */
 export function copyAndExtendArray<A, V>(
   arr: readonly A[],
@@ -467,6 +475,7 @@ export function copyAndExtendArray<A, V>(
  * Used to extend an array and copy it. This is used to propagate paths recursively.
  * @param arr - The array to be copied.
  * @returns Shallow copy of arr.
+ * @deprecated Use arr.slice() directly. This alias will be removed in a future release.
  */
 export function copyArray<T>(arr: readonly T[]): T[] {
   return arr.slice();
@@ -565,6 +574,7 @@ export function forEach(object: any, callback: any): void {
  * Convert an object into an array: all objects properties are put into the array. The resulting array is unordered.
  * @param o - Object that contains the properties and methods.
  * @returns An array of unordered values.
+ * @deprecated Use Object.values directly. This alias will be removed in a future release.
  */
 export const toArray = Object.values;
 

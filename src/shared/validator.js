@@ -1,5 +1,3 @@
-import { copyAndExtendArray, copyArray } from "../util.ts";
-
 let errorFound = false;
 let allOptions;
 
@@ -144,7 +142,7 @@ export class Validator {
         );
         errorFound = true;
       } else if (optionType === "object" && referenceOption !== "__any__") {
-        path = copyAndExtendArray(path, option);
+        path = [...path, option];
         Validator.parse(
           options[option],
           referenceOptions[referenceOption],
@@ -288,11 +286,10 @@ export class Validator {
     for (const op in options) {
       let distance;
       if (options[op].__type__ !== undefined && recursive === true) {
-        const result = Validator.findInOptions(
-          option,
-          options[op],
-          copyAndExtendArray(path, op),
-        );
+        const result = Validator.findInOptions(option, options[op], [
+          ...path,
+          op,
+        ]);
         if (min > result.distance) {
           closestMatch = result.closestMatch;
           closestMatchPath = result.path;
@@ -306,7 +303,7 @@ export class Validator {
         distance = Validator.levenshteinDistance(option, op);
         if (min > distance) {
           closestMatch = op;
-          closestMatchPath = copyArray(path);
+          closestMatchPath = path.slice();
           min = distance;
         }
       }
