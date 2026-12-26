@@ -1,46 +1,46 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { selectiveExtend } from "../src/index.ts";
 
 describe("selectiveExtend", function (): void {
-  it("non-array property names", function (): void {
+  it("non-array property names", function ({ expect }): void {
     expect((): void => {
       selectiveExtend("prop" as any, {}, {});
-    }).to.throw();
+    }).toThrow();
   });
 
-  it("copy 1 ignore 1", function (): void {
+  it("copy 1 ignore 1", function ({ expect }): void {
     const target = { hi: ":-)" };
     const source = Object.freeze({ hi: ":-( 1", bye: ":-) 1" });
     const copied = selectiveExtend(["bye"], target, source);
 
-    expect(copied, "They should be the same instance.").to.equal(target);
+    expect(copied, "They should be the same instance.").toBe(target);
     expect(
       copied,
       "The selected properties should be copied by reference",
-    ).to.deep.equal({
+    ).toStrictEqual({
       hi: ":-)",
       bye: ":-) 1",
     });
   });
 
-  it("2 sources, copy 1 ignore 1", function (): void {
+  it("2 sources, copy 1 ignore 1", function ({ expect }): void {
     const target = { hi: ":-)" };
     const source1 = Object.freeze({ hi: ":-( 1", bye: ":-) 1" });
     const source2 = Object.freeze({ hi: ":-( 2", bye: ":-) 2" });
     const copied = selectiveExtend(["bye"], target, source1, source2);
 
-    expect(copied, "They should be the same instance.").to.equal(target);
+    expect(copied, "They should be the same instance.").toBe(target);
     expect(
       copied,
       "The selected properties should be copied by reference",
-    ).to.deep.equal({
+    ).toStrictEqual({
       hi: ":-)",
       bye: ":-) 2",
     });
   });
 
-  it("3 sources, copy 2 ignore 1", function (): void {
+  it("3 sources, copy 2 ignore 1", function ({ expect }): void {
     const target = { hi: ":-)" };
     const source1 = Object.freeze({ hi: ":-( 1", bye: ":-) 1" });
     const source2 = Object.freeze({
@@ -57,11 +57,11 @@ describe("selectiveExtend", function (): void {
       source3,
     );
 
-    expect(copied, "They should be the same instance.").to.equal(target);
+    expect(copied, "They should be the same instance.").toBe(target);
     expect(
       copied,
       "The selected properties should be copied by reference",
-    ).to.deep.equal({
+    ).toStrictEqual({
       hi: ":-)",
       hello: ":-) 2",
       bye: ":-) 3",

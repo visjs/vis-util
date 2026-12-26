@@ -1,12 +1,12 @@
-.nyc_output
 /.stryker-tmp/
+/.vitest/
+/coverage/
 /declarations/
 /esnext/
 /index.d.ts
 /index.js
+/node_modules/
 /peer/
 /reports/
 /standalone/
-coverage
-node_modules
-vis-util-*.tgz
+/vis-util-*.tgz

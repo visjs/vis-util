@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { isValidRGBA } from "../src/index.ts";
 
@@ -49,17 +49,17 @@ describe("isValidRGBA", function (): void {
   ];
 
   describe("Valid", function (): void {
-    valid.forEach((color): void => {
-      it(color, function (): void {
-        expect(isValidRGBA(color)).to.be.true;
+    valid.forEach((color) => {
+      it(color, function ({ expect }): void {
+        expect(isValidRGBA(color)).toBe(true);
       });
     });
   });
 
   describe("Invalid", function (): void {
-    invalid.forEach((color): void => {
-      it(color, function (): void {
-        expect(isValidRGBA(color)).to.be.false;
+    invalid.forEach((color) => {
+      it(color, function ({ expect }): void {
+        expect(isValidRGBA(color)).toBe(false);
       });
     });
   });

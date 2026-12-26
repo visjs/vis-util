@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { addClassName } from "../src/index.ts";
 
@@ -15,12 +15,12 @@ describe("addClassName", function (): void {
   ];
 
   inputs.forEach(({ input, classes, expected }): void => {
-    it(`${input} + ${classes} = ${expected}`, function (): void {
+    it(`${input} + ${classes} = ${expected}`, function ({ expect }): void {
       const elem = { className: input };
 
       addClassName(elem as any, classes);
 
-      expect(elem.className).to.equal(expected);
+      expect(elem.className).toBe(expected);
     });
   });
 });

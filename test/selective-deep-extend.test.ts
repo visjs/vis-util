@@ -1,10 +1,10 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { selectiveDeepExtend } from "../src/index.ts";
 
 describe("selectiveDeepExtend", function (): void {
   describe("copy 1, overwrite 1, ignore 1", function (): void {
-    it("shallow → shallow", function (): void {
+    it("shallow → shallow", function ({ expect }): void {
       const target = { ignored: "target", merged: "target" };
       const source = Object.freeze({
         ignored: "source",
@@ -13,18 +13,18 @@ describe("selectiveDeepExtend", function (): void {
       });
       const copied = selectiveDeepExtend(["merged", "copied"], target, source);
 
-      expect(copied, "They should be the same instance.").to.equal(target);
+      expect(copied, "They should be the same instance.").toBe(target);
       expect(
         copied,
         "The selected properties of the objects should be deeply merged",
-      ).to.deep.equal({
+      ).toStrictEqual({
         ignored: "target",
         merged: "source",
         copied: "source",
       });
     });
 
-    it("deep → deep", function (): void {
+    it("deep → deep", function ({ expect }): void {
       const target = {
         ignored: { nested: { prop: "target" }, additional: "target" },
         merged: { nested: { prop: "target", additional: "target" } },
@@ -36,11 +36,11 @@ describe("selectiveDeepExtend", function (): void {
       });
       const copied = selectiveDeepExtend(["merged", "copied"], target, source);
 
-      expect(copied, "They should be the same instance.").to.equal(target);
+      expect(copied, "They should be the same instance.").toBe(target);
       expect(
         copied,
         "The selected properties of the objects should be deeply merged",
-      ).to.deep.equal({
+      ).toStrictEqual({
         ignored: { nested: { prop: "target" }, additional: "target" },
         merged: {
           nested: { prop: "source", additional: "target" },
@@ -50,7 +50,7 @@ describe("selectiveDeepExtend", function (): void {
       });
     });
 
-    it("primitive → deep", function (): void {
+    it("primitive → deep", function ({ expect }): void {
       const target = {
         ignored: { nested: { prop: "target" }, additional: "target" },
         merged: { nested: { prop: "target", additional: "target" } },
@@ -62,18 +62,18 @@ describe("selectiveDeepExtend", function (): void {
       });
       const copied = selectiveDeepExtend(["merged", "copied"], target, source);
 
-      expect(copied, "They should be the same instance.").to.equal(target);
+      expect(copied, "They should be the same instance.").toBe(target);
       expect(
         copied,
         "The selected properties of the objects should be deeply merged",
-      ).to.deep.equal({
+      ).toStrictEqual({
         ignored: { nested: { prop: "target" }, additional: "target" },
         merged: "source",
         copied: "source",
       });
     });
 
-    it("deep → primitive", function (): void {
+    it("deep → primitive", function ({ expect }): void {
       const target = {
         ignored: "target",
         merged: "target",
@@ -85,18 +85,18 @@ describe("selectiveDeepExtend", function (): void {
       });
       const copied = selectiveDeepExtend(["merged", "copied"], target, source);
 
-      expect(copied, "They should be the same instance.").to.equal(target);
+      expect(copied, "They should be the same instance.").toBe(target);
       expect(
         copied,
         "The selected properties of the objects should be deeply merged",
-      ).to.deep.equal({
+      ).toStrictEqual({
         ignored: "target",
         merged: { nested: { prop: "source" }, another: "source" },
         copied: { nested: { prop: "source", another: "source" } },
       });
     });
 
-    it("deep → null", function (): void {
+    it("deep → null", function ({ expect }): void {
       const target = {
         ignored: null,
         merged: null,
@@ -108,11 +108,11 @@ describe("selectiveDeepExtend", function (): void {
       });
       const copied = selectiveDeepExtend(["merged", "copied"], target, source);
 
-      expect(copied, "They should be the same instance.").to.equal(target);
+      expect(copied, "They should be the same instance.").toBe(target);
       expect(
         copied,
         "The selected properties of the objects should be deeply merged",
-      ).to.deep.equal({
+      ).toStrictEqual({
         ignored: null,
         merged: { nested: { prop: "source" }, another: "source" },
         copied: { nested: { prop: "source" } },
@@ -121,13 +121,13 @@ describe("selectiveDeepExtend", function (): void {
   });
 
   describe("arrays", function (): void {
-    it("array source", function (): void {
+    it("array source", function ({ expect }): void {
       expect((): void => {
         selectiveDeepExtend(["prop"], {}, []);
-      }).to.throw();
+      }).toThrow();
     });
 
-    it("array → array", function (): void {
+    it("array → array", function ({ expect }): void {
       const target = {
         ignored: ["target", "target"],
         merged: ["target", "target"],
@@ -140,7 +140,7 @@ describe("selectiveDeepExtend", function (): void {
 
       expect((): void => {
         selectiveDeepExtend(["merged", "copied"], target, source);
-      }).to.throw();
+      }).toThrow();
     });
   });
 });

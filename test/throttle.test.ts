@@ -1,4 +1,4 @@
-import { assert, spy } from "sinon";
+import { afterEach, beforeEach, describe, it, vi } from "vitest";
 
 import { throttle } from "../src/index.ts";
 
@@ -17,20 +17,20 @@ describe("throttle", function (): void {
     delete (global as any).requestAnimationFrame;
   });
 
-  it("called on animation frame", function (): void {
-    const throttleSpy = spy();
+  it("called on animation frame", function ({ expect }): void {
+    const throttleSpy = vi.fn();
     const throttled = throttle(throttleSpy);
 
     throttled();
 
-    assert.notCalled(throttleSpy);
+    expect(throttleSpy).not.toHaveBeenCalled();
     fire();
-    assert.calledOnce(throttleSpy);
-    assert.alwaysCalledWith(throttleSpy);
+    expect(throttleSpy).toHaveBeenCalledOnce();
+    expect(throttleSpy).toHaveBeenCalledWith();
   });
 
-  it("called only once", function (): void {
-    const throttleSpy = spy();
+  it("called only once", function ({ expect }): void {
+    const throttleSpy = vi.fn();
     const throttled = throttle(throttleSpy);
 
     throttled();
@@ -38,62 +38,73 @@ describe("throttle", function (): void {
     throttled();
     throttled();
 
-    assert.notCalled(throttleSpy);
+    expect(throttleSpy).not.toHaveBeenCalled();
     fire();
-    assert.calledOnce(throttleSpy);
-    assert.alwaysCalledWith(throttleSpy);
+    expect(throttleSpy).toHaveBeenCalledOnce();
+    expect(throttleSpy).toHaveBeenCalledWith();
   });
 
-  it("called once on each animation frame", function (): void {
-    const throttleSpy = spy();
+  it("called once on each animation frame", function ({ expect }): void {
+    const throttleSpy = vi.fn();
     const throttled = throttle(throttleSpy);
 
     throttled();
     throttled();
     throttled();
     throttled();
-    assert.notCalled(throttleSpy);
+    expect(throttleSpy).not.toHaveBeenCalled();
 
     throttled();
     throttled();
     fire();
-    assert.calledOnce(throttleSpy);
-    assert.alwaysCalledWith(throttleSpy);
+    expect(throttleSpy).toHaveBeenCalledOnce();
+    expect(throttleSpy).toHaveBeenCalledWith();
 
     throttled();
     fire();
-    assert.calledTwice(throttleSpy);
-    assert.alwaysCalledWith(throttleSpy);
+    expect(throttleSpy).toHaveBeenCalledTimes(2);
+    expect(throttleSpy).toHaveBeenCalledWith();
+    expect(throttleSpy.mock.calls.every((call) => call.length === 0)).toBe(
+      true,
+    );
 
     throttled();
     throttled();
     throttled();
     fire();
-    assert.calledThrice(throttleSpy);
-    assert.alwaysCalledWith(throttleSpy);
+    expect(throttleSpy).toHaveBeenCalledTimes(3);
+    expect(throttleSpy).toHaveBeenCalledWith();
+    expect(throttleSpy.mock.calls.every((call) => call.length === 0)).toBe(
+      true,
+    );
   });
 
-  it("called only if requested before the animation frame", function (): void {
-    const throttleSpy = spy();
+  it("called only if requested before the animation frame", function ({
+    expect,
+  }): void {
+    const throttleSpy = vi.fn();
     const throttled = throttle(throttleSpy);
 
     throttled();
     throttled();
-    assert.notCalled(throttleSpy);
+    expect(throttleSpy).not.toHaveBeenCalled();
 
     throttled();
     fire();
-    assert.calledOnce(throttleSpy);
-    assert.alwaysCalledWith(throttleSpy);
+    expect(throttleSpy).toHaveBeenCalledOnce();
+    expect(throttleSpy).toHaveBeenCalledWith();
 
     fire();
-    assert.calledOnce(throttleSpy);
-    assert.alwaysCalledWith(throttleSpy);
+    expect(throttleSpy).toHaveBeenCalledOnce();
+    expect(throttleSpy).toHaveBeenCalledWith();
 
     throttled();
     throttled();
     fire();
-    assert.calledTwice(throttleSpy);
-    assert.alwaysCalledWith(throttleSpy);
+    expect(throttleSpy).toHaveBeenCalledTimes(2);
+    expect(throttleSpy).toHaveBeenCalledWith();
+    expect(throttleSpy.mock.calls.every((call) => call.length === 0)).toBe(
+      true,
+    );
   });
 });

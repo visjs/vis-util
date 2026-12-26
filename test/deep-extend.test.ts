@@ -1,10 +1,10 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { deepExtend } from "../src/index.ts";
 import { deepFreeze } from "./helpers/index.ts";
 
 describe("deepExtend", function (): void {
-  it("nested strings", function (): void {
+  it("nested strings", function ({ expect }): void {
     const target = {
       p1: "p1 T",
       p2: "p2 T",
@@ -32,27 +32,25 @@ describe("deepExtend", function (): void {
 
     const merged = deepExtend(target, source);
 
-    expect(merged, "They should be the same instance.").to.equal(target);
-    expect(merged, "All the properties should be deeply merged.").to.deep.equal(
-      {
-        p1: "p1 T",
-        p2: "p2 S",
-        p3: "p3 S",
-        p4: {
-          p4p1: "p4p1 T",
-          p4p2: "p4p2 S",
-          p4p3: "p4p3 S",
-          p4p4: {
-            p4p4p1: "p4p4p1 T",
-            p4p4p2: "p4p4p2 S",
-            p4p4p3: "p4p4p3 S",
-          },
+    expect(merged, "They should be the same instance.").toBe(target);
+    expect(merged, "All the properties should be deeply merged.").toEqual({
+      p1: "p1 T",
+      p2: "p2 S",
+      p3: "p3 S",
+      p4: {
+        p4p1: "p4p1 T",
+        p4p2: "p4p2 S",
+        p4p3: "p4p3 S",
+        p4p4: {
+          p4p4p1: "p4p4p1 T",
+          p4p4p2: "p4p4p2 S",
+          p4p4p3: "p4p4p3 S",
         },
       },
-    );
+    });
   });
 
-  it("arrays", function (): void {
+  it("arrays", function ({ expect }): void {
     const target = {
       arrays: {
         p1: ["T", 1, true, "T"],
@@ -68,11 +66,11 @@ describe("deepExtend", function (): void {
 
     const merged = deepExtend(target, source);
 
-    expect(merged, "They should be the same instance.").to.equal(target);
+    expect(merged, "They should be the same instance.").toBe(target);
     expect(
       merged,
       "Objects inheriting directly from Object should be deeply merged, arrays replaced.",
-    ).to.deep.equal({
+    ).toEqual({
       arrays: {
         p1: ["T", 1, true, "T"],
         p2: ["S", false, 0, "S"],
@@ -83,14 +81,14 @@ describe("deepExtend", function (): void {
     expect(
       merged.arrays.p2,
       "Array should not be copied by reference.",
-    ).to.not.equal(source.arrays.p2);
+    ).not.toBe(source.arrays.p2);
     expect(
-      merged.arrays.p2,
+      merged.arrays.p3,
       "Array should not be copied by reference.",
-    ).to.not.equal(source.arrays.p2);
+    ).not.toBe(source.arrays.p3);
   });
 
-  it("objects with other than Object prototype", function (): void {
+  it("objects with other than Object prototype", function ({ expect }): void {
     const objectLiteral = { p3: "S" };
     const objectFromNull = Object.create(null);
     const objectFromObject = Object.create(Object);
@@ -112,11 +110,11 @@ describe("deepExtend", function (): void {
 
     const merged = deepExtend(target, source);
 
-    expect(merged, "They should be the same instance.").to.equal(target);
+    expect(merged, "They should be the same instance.").toBe(target);
     expect(
       merged,
       "Objects inheriting directly from Object should be deeply merged, other replaced.",
-    ).to.deep.equal({
+    ).toEqual({
       objects: {
         objectLiteral: {
           p1: "T",
@@ -131,23 +129,23 @@ describe("deepExtend", function (): void {
     expect(
       merged.objects.objectLiteral,
       "Object literal should not be copied by reference.",
-    ).to.not.equal(source.objects.objectLiteral);
+    ).not.toBe(source.objects.objectLiteral);
     expect(
       merged.objects.objectFromNull,
       "Object created from null should be copied by reference.",
-    ).to.equal(source.objects.objectFromNull);
+    ).toBe(source.objects.objectFromNull);
     expect(
       merged.objects.objectFromObject,
       "Object created from null should be copied by reference.",
-    ).to.equal(source.objects.objectFromObject);
+    ).toBe(source.objects.objectFromObject);
     expect(
       merged.objects.objectFromMap,
       "Object created from null should be copied by reference.",
-    ).to.equal(source.objects.objectFromMap);
+    ).toBe(source.objects.objectFromMap);
   });
 
   describe("inherited properties", function (): void {
-    it("ignored by default", function (): void {
+    it("ignored by default", function ({ expect }): void {
       const target = {};
       const source = deepFreeze(
         Object.create(
@@ -159,14 +157,15 @@ describe("deepExtend", function (): void {
 
       const merged = deepExtend(target, source);
 
-      expect(merged, "They should be the same instance.").to.equal(target);
+      expect(merged, "They should be the same instance.").toBe(target);
       expect(
         merged,
-        "Inherited properties shouldn’t be inherited by default.",
-      ).to.deep.equal({});
+        "Inherited properties shouldn't be inherited by default.",
+      ).toEqual({});
+      expect("inherited" in merged).toBe(false);
     });
 
-    it("inherited if enabled", function (): void {
+    it("inherited if enabled", function ({ expect }): void {
       const target = {};
       const source = deepFreeze(
         Object.create(
@@ -178,18 +177,18 @@ describe("deepExtend", function (): void {
 
       const merged = deepExtend(target, source, true);
 
-      expect(merged, "They should be the same instance.").to.equal(target);
+      expect(merged, "They should be the same instance.").toBe(target);
       expect(
         merged,
         "Inherited properties should be inherited when enabled.",
-      ).to.deep.equal({
+      ).toEqual({
         inherited: "S",
       });
     });
   });
 
   describe("deletion", function (): void {
-    it("disabled", function (): void {
+    it("disabled", function ({ expect }): void {
       const target = {
         p1: "p1 T",
         p2: "p2 T",
@@ -201,18 +200,17 @@ describe("deepExtend", function (): void {
 
       const merged = deepExtend(target, source);
 
-      expect(merged, "They should be the same instance.").to.equal(target);
-      expect(
-        merged,
-        "No properties should be deleted unless enabled.",
-      ).to.deep.equal({
-        p1: "p1 T",
-        p2: null,
-        p3: null,
-      });
+      expect(merged, "They should be the same instance.").toBe(target);
+      expect(merged, "No properties should be deleted unless enabled.").toEqual(
+        {
+          p1: "p1 T",
+          p2: null,
+          p3: null,
+        },
+      );
     });
 
-    it("enabled", function (): void {
+    it("enabled", function ({ expect }): void {
       const target = {
         p1: "p1 T",
         p2: "p2 T",
@@ -224,11 +222,11 @@ describe("deepExtend", function (): void {
 
       const merged = deepExtend(target, source, false, true);
 
-      expect(merged, "They should be the same instance.").to.equal(target);
+      expect(merged, "They should be the same instance.").toBe(target);
       expect(
         merged,
         "Null properties from the source should delete matching properties in the target.",
-      ).to.deep.equal({
+      ).toStrictEqual({
         p1: "p1 T",
         p3: null, // TODO: This seems wrong.
       });
@@ -236,7 +234,7 @@ describe("deepExtend", function (): void {
   });
 
   describe("edge cases", function (): void {
-    it("constructor property", function (): void {
+    it("constructor property", function ({ expect }): void {
       const target = {
         object: {
           constructor: {
@@ -254,11 +252,8 @@ describe("deepExtend", function (): void {
 
       const merged = deepExtend(target, source);
 
-      expect(merged, "They should be the same instance.").to.equal(target);
-      expect(
-        merged,
-        "All the properties should be deeply merged.",
-      ).to.deep.equal({
+      expect(merged, "They should be the same instance.").toBe(target);
+      expect(merged, "All the properties should be deeply merged.").toEqual({
         object: {
           constructor: {
             p1: "T",

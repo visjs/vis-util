@@ -1,17 +1,8 @@
-import { expect } from "chai";
-import jsdom_global from "jsdom-global";
+import { describe, it } from "vitest";
 
 import { bridgeObject } from "../src/index.ts";
 
 describe("bridgeObject", function (): void {
-  beforeEach(function () {
-    this.jsdom_global = jsdom_global();
-  });
-
-  afterEach(function () {
-    this.jsdom_global();
-  });
-
   describe("Invalid input", function (): void {
     [
       null,
@@ -27,11 +18,11 @@ describe("bridgeObject", function (): void {
     ].forEach((input): void => {
       it(
         typeof input === "symbol" ? "Symbol" : JSON.stringify(input),
-        function (): void {
+        function ({ expect }): void {
           expect(
             bridgeObject(input),
             "Null should be returned for invalid input.",
-          ).to.be.null;
+          ).toBeNull();
         },
       );
     });
@@ -48,16 +39,22 @@ describe("bridgeObject", function (): void {
         bridgedObject = bridgeObject(object);
       });
 
-      it("Bridged object shouldn‘t equal the original", function (): void {
-        expect(bridgedObject).to.not.equal(object);
+      it("Bridged object shouldn‘t equal the original", function ({
+        expect,
+      }): void {
+        expect(bridgedObject).not.toBe(object);
       });
 
-      it("Bridged object should have the original as it‘s prototype", function (): void {
-        expect(Object.getPrototypeOf(bridgedObject)).to.equal(object);
+      it("Bridged object should have the original as it‘s prototype", function ({
+        expect,
+      }): void {
+        expect(Object.getPrototypeOf(bridgedObject)).toBe(object);
       });
 
-      it("Bridged object should have no additional properies", function (): void {
-        expect(Object.keys(bridgedObject)).to.be.empty;
+      it("Bridged object should have no additional properies", function ({
+        expect,
+      }): void {
+        expect(Object.keys(bridgedObject)).toHaveLength(0);
       });
     });
 
@@ -79,16 +76,22 @@ describe("bridgeObject", function (): void {
         bridgedObject = bridgeObject(object);
       });
 
-      it("Bridged object shouldn‘t equal the original", function (): void {
-        expect(bridgedObject).to.not.equal(object);
+      it("Bridged object shouldn‘t equal the original", function ({
+        expect,
+      }): void {
+        expect(bridgedObject).not.toBe(object);
       });
 
-      it("Bridged object should have the original as it‘s prototype", function (): void {
-        expect(Object.getPrototypeOf(bridgedObject)).to.equal(object);
+      it("Bridged object should have the original as it‘s prototype", function ({
+        expect,
+      }): void {
+        expect(Object.getPrototypeOf(bridgedObject)).toBe(object);
       });
 
-      it("Bridged object should have all original properties but no additional", function (): void {
-        expect(Object.keys(bridgedObject).toSorted()).to.deep.equal([
+      it("Bridged object should have all original properties but no additional", function ({
+        expect,
+      }): void {
+        expect(Object.keys(bridgedObject).toSorted()).toStrictEqual([
           "1",
           "2",
           "3",
@@ -97,24 +100,24 @@ describe("bridgeObject", function (): void {
       });
 
       describe("Objects should be deeply bridged", function (): void {
-        it("#1", function (): void {
-          expect(bridgedObject[1]).to.not.equal(o1);
-          expect(Object.getPrototypeOf(bridgedObject[1])).to.equal(o1);
+        it("#1", function ({ expect }): void {
+          expect(bridgedObject[1]).not.toBe(o1);
+          expect(Object.getPrototypeOf(bridgedObject[1])).toBe(o1);
         });
 
-        it("#2", function (): void {
-          expect(bridgedObject[2][2]).to.not.equal(o2);
-          expect(Object.getPrototypeOf(bridgedObject[2][2])).to.equal(o2);
+        it("#2", function ({ expect }): void {
+          expect(bridgedObject[2][2]).not.toBe(o2);
+          expect(Object.getPrototypeOf(bridgedObject[2][2])).toBe(o2);
         });
 
-        it("#3", function (): void {
-          expect(bridgedObject[3][3][3]).to.not.equal(o3);
-          expect(Object.getPrototypeOf(bridgedObject[3][3][3])).to.equal(o3);
+        it("#3", function ({ expect }): void {
+          expect(bridgedObject[3][3][3]).not.toBe(o3);
+          expect(Object.getPrototypeOf(bridgedObject[3][3][3])).toBe(o3);
         });
 
-        it("#4", function (): void {
-          expect(bridgedObject[4][4][4][4]).to.not.equal(o4);
-          expect(Object.getPrototypeOf(bridgedObject[4][4][4][4])).to.equal(o4);
+        it("#4", function ({ expect }): void {
+          expect(bridgedObject[4][4][4][4]).not.toBe(o4);
+          expect(Object.getPrototypeOf(bridgedObject[4][4][4][4])).toBe(o4);
         });
       });
     });

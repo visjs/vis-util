@@ -1,11 +1,9 @@
-import snapshot from "snap-shot-it";
+import { describe, it } from "vitest";
 
 import { Alea } from "../../src/random/index.ts";
 import type { RNG } from "../../src/random/index.ts";
 
 describe("Alea", function (): void {
-  this.timeout(60000);
-
   const count = 100;
 
   for (const { name, get } of [
@@ -33,7 +31,7 @@ describe("Alea", function (): void {
         0,
         "We can be zeros, just for one day",
       ]) {
-        it(`Seed: ${seed.toString()}`, function (): void {
+        it(`Seed: ${seed.toString()}`, function ({ expect }): void {
           const alea = Alea(seed);
 
           const values = Array(count);
@@ -44,7 +42,7 @@ describe("Alea", function (): void {
           // Note: All the code above could be replaced by two args for data
           // driven snapshots however the overhead of that is insane. The tests
           // would go from milliseconds to seconds.
-          snapshot(values);
+          expect(values).toMatchSnapshot();
         });
       }
     });
