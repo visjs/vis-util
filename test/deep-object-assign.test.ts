@@ -1,5 +1,4 @@
-import { expect } from "chai";
-import { describe, it } from "mocha";
+import { describe, it } from "vitest";
 
 import { DELETE, deepObjectAssign } from "../src/index.ts";
 
@@ -11,46 +10,50 @@ import { DELETE, deepObjectAssign } from "../src/index.ts";
 // const SYMBOL_NEW = Symbol("new");
 
 describe("deepObjectAssign", function (): void {
-  it("should return empty object for empty inputs", function (): void {
-    expect(deepObjectAssign({})).to.deep.equal({});
-    expect(deepObjectAssign({}, {})).to.deep.equal({});
-    expect(deepObjectAssign({}, {}, {})).to.deep.equal({});
+  it("should return empty object for empty inputs", function ({
+    expect,
+  }): void {
+    expect(deepObjectAssign({})).toStrictEqual({});
+    expect(deepObjectAssign({}, {})).toStrictEqual({});
+    expect(deepObjectAssign({}, {}, {})).toStrictEqual({});
   });
 
-  it("should merge simple objects", function (): void {
+  it("should merge simple objects", function ({ expect }): void {
     expect(
       deepObjectAssign({ zero: 0, two: 0 }, { one: 1, two: 2 }),
-    ).to.deep.equal({
+    ).toStrictEqual({
       zero: 0,
       one: 1,
       two: 2,
     });
   });
 
-  it("should merge arrays in objects", function (): void {
+  it("should merge arrays in objects", function ({ expect }): void {
     expect(
       deepObjectAssign({ zero: [0], two: [0, 0] }, { one: [1], two: [2] }),
-    ).to.deep.equal({
+    ).toStrictEqual({
       zero: [0],
       one: [1],
       two: [2],
     });
   });
 
-  it("should merge nested arrays and objects", function (): void {
+  it("should merge nested arrays and objects", function ({ expect }): void {
     expect(
       deepObjectAssign(
         { zero: [0], two: [[0], 0] },
         { one: [[1], { ONE: 1 }], two: [{ TWO: [2] }] },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       zero: [0],
       one: [[1], { ONE: 1 }],
       two: [{ TWO: [2] }],
     });
   });
 
-  it("should merge multiple objects with nested properties", function (): void {
+  it("should merge multiple objects with nested properties", function ({
+    expect,
+  }): void {
     expect(
       deepObjectAssign(
         { zero: 0, two: 0 },
@@ -58,7 +61,7 @@ describe("deepObjectAssign", function (): void {
         { two: 2 },
         { nested: { threeThenOne: 1 } },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       zero: 0,
       one: 1,
       two: 2,
@@ -66,7 +69,9 @@ describe("deepObjectAssign", function (): void {
     });
   });
 
-  it("should merge multiple objects with nested properties", function (): void {
+  it("should merge multiple objects with nested properties", function ({
+    expect,
+  }): void {
     expect(
       deepObjectAssign(
         { zero: 0, two: 0 },
@@ -74,7 +79,7 @@ describe("deepObjectAssign", function (): void {
         { two: 2 },
         { nested: { threeThenOne: 1 } },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       zero: 0,
       one: 1,
       two: 2,
@@ -82,7 +87,9 @@ describe("deepObjectAssign", function (): void {
     });
   });
 
-  it("should preserve existing values when merging", function (): void {
+  it("should preserve existing values when merging", function ({
+    expect,
+  }): void {
     expect(
       deepObjectAssign(
         {
@@ -99,7 +106,7 @@ describe("deepObjectAssign", function (): void {
           // symbol: SYMBOL_NEW,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       bolean: true,
       id: 0.25,
       number: 42,
@@ -108,7 +115,7 @@ describe("deepObjectAssign", function (): void {
     });
   });
 
-  it("should handle falsy values correctly", function (): void {
+  it("should handle falsy values correctly", function ({ expect }): void {
     expect(
       deepObjectAssign(
         {
@@ -125,7 +132,7 @@ describe("deepObjectAssign", function (): void {
           // symbol: SYMBOL_NEW,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       bolean: true,
       id: 0.25,
       number: 42,
@@ -149,7 +156,7 @@ describe("deepObjectAssign", function (): void {
           // symbol: SYMBOL_NEW,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       bolean: false,
       id: 0.25,
       number: Number.NaN,
@@ -158,7 +165,9 @@ describe("deepObjectAssign", function (): void {
     });
   });
 
-  it("should delete properties with DELETE symbol", function (): void {
+  it("should delete properties with DELETE symbol", function ({
+    expect,
+  }): void {
     expect(
       deepObjectAssign(
         {
@@ -175,7 +184,7 @@ describe("deepObjectAssign", function (): void {
           symbol: DELETE,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       id: 0.25,
     });
 
@@ -195,12 +204,12 @@ describe("deepObjectAssign", function (): void {
           one: DELETE,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       id: 0.25,
     });
   });
 
-  it("should handle DELETE on nested properties", function (): void {
+  it("should handle DELETE on nested properties", function ({ expect }): void {
     expect(
       deepObjectAssign(
         {
@@ -217,7 +226,7 @@ describe("deepObjectAssign", function (): void {
           one: { miss: DELETE },
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       id: 0.25,
       one: {
         two: {
@@ -244,7 +253,7 @@ describe("deepObjectAssign", function (): void {
           double: { miss: DELETE },
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       id: 0.25,
       one: {
         two: {
@@ -257,7 +266,9 @@ describe("deepObjectAssign", function (): void {
     });
   });
 
-  it("should delete nested properties while preserving siblings", function (): void {
+  it("should delete nested properties while preserving siblings", function ({
+    expect,
+  }): void {
     expect(
       deepObjectAssign(
         {
@@ -275,7 +286,7 @@ describe("deepObjectAssign", function (): void {
           one: { two: { three: DELETE } },
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       id: 0.25,
       one: {
         two: {
@@ -285,7 +296,7 @@ describe("deepObjectAssign", function (): void {
     });
   });
 
-  it("should handle numeric properties", function (): void {
+  it("should handle numeric properties", function ({ expect }): void {
     expect(
       deepObjectAssign(
         {
@@ -296,13 +307,13 @@ describe("deepObjectAssign", function (): void {
           // [SYMBOL_KEY]: 2,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       id: 0.25,
       // [SYMBOL_KEY]: 2,
     });
   });
 
-  it("should handle basic object merging", function (): void {
+  it("should handle basic object merging", function ({ expect }): void {
     expect(
       deepObjectAssign(
         {},
@@ -311,13 +322,13 @@ describe("deepObjectAssign", function (): void {
           deleteFoo: "foo",
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       foo: "bar",
       deleteFoo: "foo",
     });
   });
 
-  it("should handle Date objects", function (): void {
+  it("should handle Date objects", function ({ expect }): void {
     const date = new Date(0);
     const date2 = new Date(50000);
     const date3 = new Date(150000);
@@ -330,7 +341,7 @@ describe("deepObjectAssign", function (): void {
           start: date,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       start: date,
     });
 
@@ -342,7 +353,7 @@ describe("deepObjectAssign", function (): void {
           end: date2,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       start: date,
       end: date2,
     });
@@ -355,7 +366,7 @@ describe("deepObjectAssign", function (): void {
           end: date3,
         },
       ),
-    ).to.deep.equal({
+    ).toStrictEqual({
       start: date,
       end: date3,
     });

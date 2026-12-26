@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { HSVToRGB } from "../src/index.ts";
 import type { RGB } from "../src/index.ts";
@@ -26,8 +26,8 @@ describe("HSVToRGB", function (): void {
 
   describe("Valid", function (): void {
     valid.forEach(({ args, expected }): void => {
-      it(JSON.stringify(args), function (): void {
-        expect(HSVToRGB(...args)).to.be.deep.equal(expected);
+      it(JSON.stringify(args), function ({ expect }): void {
+        expect(HSVToRGB(...args)).toStrictEqual(expected);
       });
     });
   });

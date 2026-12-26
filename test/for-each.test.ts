@@ -1,22 +1,22 @@
-import { assert, spy } from "sinon";
+import { describe, it, vi } from "vitest";
 
 import { forEach } from "../src/index.ts";
 
 describe("forEach", function (): void {
-  it("Array", function (): void {
-    const forEachSpy = spy();
+  it("Array", function ({ expect }): void {
+    const forEachSpy = vi.fn();
     const array = [-1, 0, 1];
 
     forEach(array, forEachSpy);
 
-    assert.calledWithExactly(forEachSpy.firstCall, -1, 0, array);
-    assert.calledWithExactly(forEachSpy.secondCall, 0, 1, array);
-    assert.calledWithExactly(forEachSpy.thirdCall, 1, 2, array);
-    assert.callCount(forEachSpy, 3);
+    expect(forEachSpy).toHaveBeenNthCalledWith(1, -1, 0, array);
+    expect(forEachSpy).toHaveBeenNthCalledWith(2, 0, 1, array);
+    expect(forEachSpy).toHaveBeenNthCalledWith(3, 1, 2, array);
+    expect(forEachSpy).toHaveBeenCalledTimes(3);
   });
 
-  it("Object", function (): void {
-    const forEachSpy = spy();
+  it("Object", function ({ expect }): void {
+    const forEachSpy = vi.fn();
     const objectProto = {
       ignore: "me",
     };
@@ -27,10 +27,10 @@ describe("forEach", function (): void {
 
     forEach(object, forEachSpy);
 
-    assert.calledWithExactly(forEachSpy, -1, "a", object);
-    assert.calledWithExactly(forEachSpy, 0, "b", object);
-    assert.calledWithExactly(forEachSpy, 1, "c", object);
-    assert.neverCalledWith(forEachSpy, "me", "ignore", object);
-    assert.callCount(forEachSpy, 3);
+    expect(forEachSpy).toHaveBeenCalledWith(-1, "a", object);
+    expect(forEachSpy).toHaveBeenCalledWith(0, "b", object);
+    expect(forEachSpy).toHaveBeenCalledWith(1, "c", object);
+    expect(forEachSpy).not.toHaveBeenCalledWith("me", "ignore", object);
+    expect(forEachSpy).toHaveBeenCalledTimes(3);
   });
 });

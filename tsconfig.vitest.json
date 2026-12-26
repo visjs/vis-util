@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "target": "esnext",
+    "types": ["happy-dom"]
+  },
+  "include": ["test/**/*.test.ts", "test/**/*.test.js", "test/setup.ts"],
+  "exclude": ["node_modules", "**/__tests__/*"]
+}

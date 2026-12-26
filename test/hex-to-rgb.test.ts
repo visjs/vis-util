@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { hexToRGB } from "../src/index.ts";
 import type { RGB } from "../src/index.ts";
@@ -50,16 +50,16 @@ describe("hexToRGB", function (): void {
 
   describe("Valid", function (): void {
     valid.forEach(({ color, expected }): void => {
-      it(color, function (): void {
-        expect(hexToRGB(color)).to.be.deep.equal(expected);
+      it(color, function ({ expect }): void {
+        expect(hexToRGB(color)).toStrictEqual(expected);
       });
     });
   });
 
   describe("Invalid", function (): void {
     invalid.forEach((color): void => {
-      it(color, function (): void {
-        expect(hexToRGB(color)).to.be.null;
+      it(color, function ({ expect }): void {
+        expect(hexToRGB(color)).toBeNull();
       });
     });
   });

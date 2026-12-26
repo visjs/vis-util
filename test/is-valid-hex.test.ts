@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { isValidHex } from "../src/index.ts";
 
@@ -43,16 +43,16 @@ describe("isValidHex", function (): void {
 
   describe("Valid", function (): void {
     valid.forEach((color): void => {
-      it(color, function (): void {
-        expect(isValidHex(color)).to.be.true;
+      it(color, function ({ expect }): void {
+        expect(isValidHex(color)).toBe(true);
       });
     });
   });
 
   describe("Invalid", function (): void {
     invalid.forEach((color): void => {
-      it(color, function (): void {
-        expect(isValidHex(color)).to.be.false;
+      it(color, function ({ expect }): void {
+        expect(isValidHex(color)).toBe(false);
       });
     });
   });

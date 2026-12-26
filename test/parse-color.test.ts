@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { parseColor } from "../src/index.ts";
 import type { ColorObject, FullColorObject } from "../src/index.ts";
@@ -54,8 +54,8 @@ describe("parseColor", function (): void {
     ];
 
     inputs.forEach(({ color, expected }): void => {
-      it(color, function (): void {
-        expect(parseColor(color)).to.be.deep.equal(expected);
+      it(color, function ({ expect }): void {
+        expect(parseColor(color)).toStrictEqual(expected);
       });
     });
   });
@@ -283,10 +283,10 @@ describe("parseColor", function (): void {
     ];
 
     inputs.forEach(({ name, color, defaultColor, expected }): void => {
-      it(name, function (): void {
+      it(name, function ({ expect }): void {
         expect(
           parseColor(color, defaultColor as FullColorObject),
-        ).to.be.deep.equal(expected);
+        ).toStrictEqual(expected);
       });
     });
   });

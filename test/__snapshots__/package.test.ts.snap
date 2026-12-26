@@ -1,0 +1,366 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Package > Exported files 1`] = `
+Object {
+  "files": Object {
+    "LICENSE-APACHE-2.0": Object {
+      "empty": false,
+    },
+    "LICENSE-MIT": Object {
+      "empty": false,
+    },
+    "README.md": Object {
+      "empty": false,
+    },
+    "declarations/css-shim.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/css-shim.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/deep-object-assign.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/deep-object-assign.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/entry-esnext.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/entry-esnext.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/entry-peer.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/entry-peer.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/entry-standalone.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/entry-standalone.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/index.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/index.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/random/alea.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/random/alea.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/random/index.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/random/index.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/shared/configurator-types.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/shared/configurator-types.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/shared/index.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/shared/index.d.ts.map": Object {
+      "empty": false,
+    },
+    "declarations/util.d.ts": Object {
+      "empty": false,
+    },
+    "declarations/util.d.ts.map": Object {
+      "empty": false,
+    },
+    "esnext/esm/index.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/esm/index.js": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.js": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.js.map": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.min.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.min.js": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.min.js.map": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.min.mjs": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.min.mjs.map": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.mjs": Object {
+      "empty": false,
+    },
+    "esnext/esm/vis-util.mjs.map": Object {
+      "empty": false,
+    },
+    "esnext/index.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/index.js": Object {
+      "empty": false,
+    },
+    "esnext/styles/activator.css": Object {
+      "empty": false,
+    },
+    "esnext/styles/bootstrap.css": Object {
+      "empty": false,
+    },
+    "esnext/styles/color-picker.css": Object {
+      "empty": false,
+    },
+    "esnext/styles/configurator.css": Object {
+      "empty": false,
+    },
+    "esnext/styles/popup.css": Object {
+      "empty": false,
+    },
+    "esnext/umd/index.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/umd/index.js": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.cjs": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.cjs.map": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.js": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.js.map": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.min.cjs": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.min.cjs.map": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.min.d.ts": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.min.js": Object {
+      "empty": false,
+    },
+    "esnext/umd/vis-util.min.js.map": Object {
+      "empty": false,
+    },
+    "package.json": Object {
+      "empty": false,
+    },
+    "peer/esm/index.d.ts": Object {
+      "empty": false,
+    },
+    "peer/esm/index.js": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.d.ts": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.js": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.js.map": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.min.d.ts": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.min.js": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.min.js.map": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.min.mjs": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.min.mjs.map": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.mjs": Object {
+      "empty": false,
+    },
+    "peer/esm/vis-util.mjs.map": Object {
+      "empty": false,
+    },
+    "peer/index.d.ts": Object {
+      "empty": false,
+    },
+    "peer/index.js": Object {
+      "empty": false,
+    },
+    "peer/styles/activator.css": Object {
+      "empty": false,
+    },
+    "peer/styles/bootstrap.css": Object {
+      "empty": false,
+    },
+    "peer/styles/color-picker.css": Object {
+      "empty": false,
+    },
+    "peer/styles/configurator.css": Object {
+      "empty": false,
+    },
+    "peer/styles/popup.css": Object {
+      "empty": false,
+    },
+    "peer/umd/index.d.ts": Object {
+      "empty": false,
+    },
+    "peer/umd/index.js": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.cjs": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.cjs.map": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.d.ts": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.js": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.js.map": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.min.cjs": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.min.cjs.map": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.min.d.ts": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.min.js": Object {
+      "empty": false,
+    },
+    "peer/umd/vis-util.min.js.map": Object {
+      "empty": false,
+    },
+    "standalone/esm/index.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/esm/index.js": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.js": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.js.map": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.min.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.min.js": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.min.js.map": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.min.mjs": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.min.mjs.map": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.mjs": Object {
+      "empty": false,
+    },
+    "standalone/esm/vis-util.mjs.map": Object {
+      "empty": false,
+    },
+    "standalone/index.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/index.js": Object {
+      "empty": false,
+    },
+    "standalone/styles/activator.css": Object {
+      "empty": false,
+    },
+    "standalone/styles/bootstrap.css": Object {
+      "empty": false,
+    },
+    "standalone/styles/color-picker.css": Object {
+      "empty": false,
+    },
+    "standalone/styles/configurator.css": Object {
+      "empty": false,
+    },
+    "standalone/styles/popup.css": Object {
+      "empty": false,
+    },
+    "standalone/umd/index.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/umd/index.js": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.cjs": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.cjs.map": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.js": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.js.map": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.min.cjs": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.min.cjs.map": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.min.d.ts": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.min.js": Object {
+      "empty": false,
+    },
+    "standalone/umd/vis-util.min.js.map": Object {
+      "empty": false,
+    },
+  },
+  "name": "vis-util",
+}
+`;

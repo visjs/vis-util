@@ -1,5 +1,4 @@
-import { expect } from "chai";
-import { assert, mock } from "sinon";
+import { describe, it, vi } from "vitest";
 
 import { binarySearchCustom } from "../src/index.ts";
 import { deepFreeze } from "./helpers/index.ts";
@@ -36,59 +35,57 @@ describe("binarySearchCustom", function (): void {
     };
 
   describe("array[index][prop1]", function (): void {
-    it("comparator args", function (): void {
-      const bscMock = mock();
-      bscMock.returns(0);
+    it("comparator args", function ({ expect }): void {
+      const bscMock = vi.fn().mockReturnValue(0);
 
       binarySearchCustom(orderedItems, bscMock, "prop1");
 
-      assert.calledOnce(bscMock);
+      expect(bscMock).toHaveBeenCalledOnce();
       expect(
-        bscMock.getCall(0).args,
+        bscMock.mock.calls[0],
         "The comparator should receive the value retrieved from the array item using the passed property name.",
-      )
-        .to.have.lengthOf(1)
-        .and.to.have.ownProperty("0")
-        .that.is.a("number");
+      ).toHaveLength(1);
+      expect(bscMock.mock.calls[0][0]).toBeTypeOf("number");
     });
 
-    it("missing item", function (): void {
+    it("missing item", function ({ expect }): void {
       expect(
         binarySearchCustom(orderedItems, comparatorFactory(13), "prop1"),
-      ).to.equal(-1);
+      ).toBe(-1);
     });
 
-    it("present item", function (): void {
+    it("present item", function ({ expect }): void {
       expect(
         binarySearchCustom(orderedItems, comparatorFactory(28), "prop1"),
-      ).to.equal(6);
+      ).toBe(6);
     });
 
-    it("multiple equal items", function (): void {
-      expect(binarySearchCustom(orderedItems, comparatorFactory(71), "prop1"))
-        .to.be.at.least(11)
-        .and.at.most(14);
+    it("multiple equal items", function ({ expect }): void {
+      const result = binarySearchCustom(
+        orderedItems,
+        comparatorFactory(71),
+        "prop1",
+      );
+      expect(result).toBeGreaterThanOrEqual(11);
+      expect(result).toBeLessThanOrEqual(14);
     });
   });
 
   describe("array[index][prop1][prop2]", function (): void {
-    it("comparator args", function (): void {
-      const bscMock = mock();
-      bscMock.returns(0);
+    it("comparator args", function ({ expect }): void {
+      const bscMock = vi.fn().mockReturnValue(0);
 
       binarySearchCustom(orderedItems, bscMock, "nested", "prop2");
 
-      assert.calledOnce(bscMock);
+      expect(bscMock).toHaveBeenCalledOnce();
       expect(
-        bscMock.getCall(0).args,
+        bscMock.mock.calls[0],
         "The comparator should receive the value retrieved from the array item using the passed property names.",
-      )
-        .to.have.lengthOf(1)
-        .and.to.have.ownProperty("0")
-        .that.is.a("number");
+      ).toHaveLength(1);
+      expect(bscMock.mock.calls[0][0]).toBeTypeOf("number");
     });
 
-    it("missing item", function (): void {
+    it("missing item", function ({ expect }): void {
       expect(
         binarySearchCustom(
           orderedItems,
@@ -96,10 +93,10 @@ describe("binarySearchCustom", function (): void {
           "nested",
           "prop2",
         ),
-      ).to.equal(-1);
+      ).toBe(-1);
     });
 
-    it("present item", function (): void {
+    it("present item", function ({ expect }): void {
       expect(
         binarySearchCustom(
           orderedItems,
@@ -107,20 +104,18 @@ describe("binarySearchCustom", function (): void {
           "nested",
           "prop2",
         ),
-      ).to.equal(6);
+      ).toBe(6);
     });
 
-    it("multiple equal items", function (): void {
-      expect(
-        binarySearchCustom(
-          orderedItems,
-          comparatorFactory(0.71),
-          "nested",
-          "prop2",
-        ),
-      )
-        .to.be.at.least(11)
-        .and.at.most(14);
+    it("multiple equal items", function ({ expect }): void {
+      const result = binarySearchCustom(
+        orderedItems,
+        comparatorFactory(0.71),
+        "nested",
+        "prop2",
+      );
+      expect(result).toBeGreaterThanOrEqual(11);
+      expect(result).toBeLessThanOrEqual(14);
     });
   });
 });

@@ -1,4 +1,4 @@
-import { expect } from "chai";
+import { describe, it } from "vitest";
 
 import { isValidRGB } from "../src/index.ts";
 
@@ -47,17 +47,17 @@ describe("isValidRGB", function (): void {
   ];
 
   describe("Valid", function (): void {
-    valid.forEach((color): void => {
-      it(color, function (): void {
-        expect(isValidRGB(color)).to.be.true;
+    valid.forEach((color) => {
+      it(color, function ({ expect }): void {
+        expect(isValidRGB(color)).toBe(true);
       });
     });
   });
 
   describe("Invalid", function (): void {
-    invalid.forEach((color): void => {
-      it(color, function (): void {
-        expect(isValidRGB(color)).to.be.false;
+    invalid.forEach((color) => {
+      it(color, function ({ expect }): void {
+        expect(isValidRGB(color)).toBe(false);
       });
     });
   });
