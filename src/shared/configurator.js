@@ -1,4 +1,3 @@
-import { copyAndExtendArray } from "../util.ts";
 import { ColorPicker } from "./color-picker.js";
 
 /**
@@ -610,7 +609,7 @@ export class Configurator {
       if (Object.prototype.hasOwnProperty.call(obj, subObj)) {
         show = true;
         const item = obj[subObj];
-        const newPath = copyAndExtendArray(path, subObj);
+        const newPath = [...path, subObj];
         if (typeof filter === "function") {
           show = filter(subObj, path);
 
@@ -644,7 +643,7 @@ export class Configurator {
             if (!this.hideOption(path, subObj, this.moduleOptions)) {
               // initially collapse options with an disabled enabled option.
               if (item.enabled !== undefined) {
-                const enabledPath = copyAndExtendArray(newPath, "enabled");
+                const enabledPath = [...newPath, "enabled"];
                 const enabledValue = this._getValue(enabledPath);
                 if (enabledValue === true) {
                   const label = this._makeLabel(subObj, newPath, true);
