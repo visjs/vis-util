@@ -221,7 +221,7 @@
     "shx": "0.4.0",
     "typedoc": "0.28.20",
     "vis-dev-utils": "7.3.3",
-    "vitest": "2.1.9"
+    "vitest": "4.1.11"
   },
   "peerDependencies": {
     "@egjs/hammerjs": "^2.0.0",
