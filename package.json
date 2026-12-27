@@ -220,7 +220,7 @@
     "semantic-release": "26.0.2",
     "shx": "0.4.0",
     "typedoc": "0.28.20",
-    "vis-dev-utils": "7.3.3",
+    "vis-dev-utils": "7.3.4",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
