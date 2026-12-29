@@ -49,18 +49,14 @@ describe("isValidRGBA", function (): void {
   ];
 
   describe("Valid", function (): void {
-    valid.forEach((color) => {
-      it(color, function ({ expect }): void {
-        expect(isValidRGBA(color)).toBe(true);
-      });
+    it.for(valid)("accepts %s", function (color, { expect }): void {
+      expect(isValidRGBA(color)).toBe(true);
     });
   });
 
   describe("Invalid", function (): void {
-    invalid.forEach((color) => {
-      it(color, function ({ expect }): void {
-        expect(isValidRGBA(color)).toBe(false);
-      });
+    it.for(invalid)("rejects %s", function (color, { expect }): void {
+      expect(isValidRGBA(color)).toBe(false);
     });
   });
 });

@@ -6,13 +6,13 @@ import type { RNG } from "../../src/random/index.ts";
 describe("Alea", function (): void {
   const count = 100;
 
-  for (const { name, get } of [
+  describe.for([
     { name: "rng()", get: (rng: RNG): number => rng() },
     { name: "rng.fract53()", get: (rng: RNG): number => rng.fract53() },
     { name: "rng.uint32()", get: (rng: RNG): number => rng.uint32() },
-  ]) {
-    describe(name, function (): void {
-      for (const seed of [
+  ])("$name", function ({ get }): void {
+    it.for(
+      [
         [
           "I'm an alligator",
           " I'm a mama-papa coming for you",
@@ -30,21 +30,19 @@ describe("Alea", function (): void {
         77,
         0,
         "We can be zeros, just for one day",
-      ]) {
-        it(`Seed: ${seed.toString()}`, function ({ expect }): void {
-          const alea = Alea(seed);
+      ].map((seed) => [seed.toString(), seed] as const),
+    )("Seed: %s", function ([, seed], { expect }): void {
+      const alea = Alea(seed);
 
-          const values = Array(count);
-          for (let i = 0; i < count; ++i) {
-            values[i] = get(alea);
-          }
-
-          // Note: All the code above could be replaced by two args for data
-          // driven snapshots however the overhead of that is insane. The tests
-          // would go from milliseconds to seconds.
-          expect(values).toMatchSnapshot();
-        });
+      const values = Array(count);
+      for (let i = 0; i < count; ++i) {
+        values[i] = get(alea);
       }
+
+      // Note: All the code above could be replaced by two args for data
+      // driven snapshots however the overhead of that is insane. The tests
+      // would go from milliseconds to seconds.
+      expect(values).toMatchSnapshot();
     });
-  }
+  });
 });

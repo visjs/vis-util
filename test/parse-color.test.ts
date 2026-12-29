@@ -53,10 +53,8 @@ describe("parseColor", function (): void {
       },
     ];
 
-    inputs.forEach(({ color, expected }): void => {
-      it(color, function ({ expect }): void {
-        expect(parseColor(color)).toStrictEqual(expected);
-      });
+    it.for(inputs)("$color", function ({ color, expected }, { expect }): void {
+      expect(parseColor(color)).toStrictEqual(expected);
     });
   });
 
@@ -282,12 +280,13 @@ describe("parseColor", function (): void {
       },
     ];
 
-    inputs.forEach(({ name, color, defaultColor, expected }): void => {
-      it(name, function ({ expect }): void {
+    it.for(inputs)(
+      "$name",
+      function ({ color, defaultColor, expected }, { expect }): void {
         expect(
           parseColor(color, defaultColor as FullColorObject),
         ).toStrictEqual(expected);
-      });
-    });
+      },
+    );
   });
 });

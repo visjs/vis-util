@@ -42,18 +42,14 @@ describe("isValidHex", function (): void {
   ];
 
   describe("Valid", function (): void {
-    valid.forEach((color): void => {
-      it(color, function ({ expect }): void {
-        expect(isValidHex(color)).toBe(true);
-      });
+    it.for(valid)("accepts %s", function (color, { expect }): void {
+      expect(isValidHex(color)).toBe(true);
     });
   });
 
   describe("Invalid", function (): void {
-    invalid.forEach((color): void => {
-      it(color, function ({ expect }): void {
-        expect(isValidHex(color)).toBe(false);
-      });
+    it.for(invalid)("rejects %s", function (color, { expect }): void {
+      expect(isValidHex(color)).toBe(false);
     });
   });
 });

@@ -47,18 +47,14 @@ describe("isValidRGB", function (): void {
   ];
 
   describe("Valid", function (): void {
-    valid.forEach((color) => {
-      it(color, function ({ expect }): void {
-        expect(isValidRGB(color)).toBe(true);
-      });
+    it.for(valid)("%s", function (color, { expect }): void {
+      expect(isValidRGB(color)).toBe(true);
     });
   });
 
   describe("Invalid", function (): void {
-    invalid.forEach((color) => {
-      it(color, function ({ expect }): void {
-        expect(isValidRGB(color)).toBe(false);
-      });
+    it.for(invalid)("%s", function (color, { expect }): void {
+      expect(isValidRGB(color)).toBe(false);
     });
   });
 });

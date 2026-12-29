@@ -4,7 +4,8 @@ import { forEach } from "../src/index.ts";
 
 describe("forEach", function (): void {
   it("Array", function ({ expect }): void {
-    const forEachSpy = vi.fn();
+    const forEachSpy =
+      vi.fn<(value: number, index: number, array: number[]) => void>();
     const array = [-1, 0, 1];
 
     forEach(array, forEachSpy);
@@ -16,7 +17,10 @@ describe("forEach", function (): void {
   });
 
   it("Object", function ({ expect }): void {
-    const forEachSpy = vi.fn();
+    const forEachSpy =
+      vi.fn<
+        (value: number, key: string, object: Record<string, number>) => void
+      >();
     const objectProto = {
       ignore: "me",
     };
