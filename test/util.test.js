@@ -330,7 +330,7 @@ describe("util", function () {
     it("performs deepExtend() as advertized", function ({ expect }) {
       var { a, b } = getTestData();
 
-      deepExtend(a, b);
+      expect(deepExtend(a, b)).toBe(a);
       checkExtended(expect, a, b, true);
     });
 

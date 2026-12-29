@@ -14,13 +14,14 @@ describe("addClassName", function (): void {
     },
   ];
 
-  inputs.forEach(({ input, classes, expected }): void => {
-    it(`${input} + ${classes} = ${expected}`, function ({ expect }): void {
+  it.for(inputs)(
+    "$input + $classes = $expected",
+    function ({ input, classes, expected }, { expect }): void {
       const elem = { className: input };
 
       addClassName(elem as any, classes);
 
       expect(elem.className).toBe(expected);
-    });
-  });
+    },
+  );
 });

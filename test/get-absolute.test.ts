@@ -8,7 +8,9 @@ import {
 
 describe("getAbsolute*", function (): void {
   const elem = {
-    getBoundingClientRect: vi.fn(() => ({
+    getBoundingClientRect: vi.fn<
+      () => Pick<DOMRect, "top" | "right" | "bottom" | "left">
+    >(() => ({
       top: 1,
       right: 2,
       bottom: 3,

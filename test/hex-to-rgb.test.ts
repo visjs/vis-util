@@ -49,18 +49,14 @@ describe("hexToRGB", function (): void {
   ];
 
   describe("Valid", function (): void {
-    valid.forEach(({ color, expected }): void => {
-      it(color, function ({ expect }): void {
-        expect(hexToRGB(color)).toStrictEqual(expected);
-      });
+    it.for(valid)("$color", function ({ color, expected }, { expect }): void {
+      expect(hexToRGB(color)).toStrictEqual(expected);
     });
   });
 
   describe("Invalid", function (): void {
-    invalid.forEach((color): void => {
-      it(color, function ({ expect }): void {
-        expect(hexToRGB(color)).toBeNull();
-      });
+    it.for(invalid)("%s", function (color, { expect }): void {
+      expect(hexToRGB(color)).toBeNull();
     });
   });
 });

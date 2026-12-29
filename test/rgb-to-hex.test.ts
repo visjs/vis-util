@@ -16,10 +16,11 @@ describe("RGBToHex", function (): void {
   ];
 
   describe("Valid", function (): void {
-    valid.forEach(({ args, expected }): void => {
-      it(JSON.stringify(args), function ({ expect }): void {
+    it.for(valid)(
+      "[$args.0, $args.1, $args.2]",
+      function ({ args, expected }, { expect }): void {
         expect(RGBToHex(...args)).toStrictEqual(expected);
-      });
-    });
+      },
+    );
   });
 });

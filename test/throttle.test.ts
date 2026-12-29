@@ -18,7 +18,7 @@ describe("throttle", function (): void {
   });
 
   it("called on animation frame", function ({ expect }): void {
-    const throttleSpy = vi.fn();
+    const throttleSpy = vi.fn<() => void>();
     const throttled = throttle(throttleSpy);
 
     throttled();
@@ -30,7 +30,7 @@ describe("throttle", function (): void {
   });
 
   it("called only once", function ({ expect }): void {
-    const throttleSpy = vi.fn();
+    const throttleSpy = vi.fn<() => void>();
     const throttled = throttle(throttleSpy);
 
     throttled();
@@ -45,7 +45,7 @@ describe("throttle", function (): void {
   });
 
   it("called once on each animation frame", function ({ expect }): void {
-    const throttleSpy = vi.fn();
+    const throttleSpy = vi.fn<() => void>();
     const throttled = throttle(throttleSpy);
 
     throttled();
@@ -82,7 +82,7 @@ describe("throttle", function (): void {
   it("called only if requested before the animation frame", function ({
     expect,
   }): void {
-    const throttleSpy = vi.fn();
+    const throttleSpy = vi.fn<() => void>();
     const throttled = throttle(throttleSpy);
 
     throttled();

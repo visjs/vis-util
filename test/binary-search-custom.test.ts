@@ -36,7 +36,7 @@ describe("binarySearchCustom", function (): void {
 
   describe("array[index][prop1]", function (): void {
     it("comparator args", function ({ expect }): void {
-      const bscMock = vi.fn().mockReturnValue(0);
+      const bscMock = vi.fn<(value: number) => -1 | 0 | 1>().mockReturnValue(0);
 
       binarySearchCustom(orderedItems, bscMock, "prop1");
 
@@ -73,7 +73,7 @@ describe("binarySearchCustom", function (): void {
 
   describe("array[index][prop1][prop2]", function (): void {
     it("comparator args", function ({ expect }): void {
-      const bscMock = vi.fn().mockReturnValue(0);
+      const bscMock = vi.fn<(value: number) => -1 | 0 | 1>().mockReturnValue(0);
 
       binarySearchCustom(orderedItems, bscMock, "nested", "prop2");
 

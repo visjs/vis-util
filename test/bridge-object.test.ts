@@ -4,27 +4,29 @@ import { bridgeObject } from "../src/index.ts";
 
 describe("bridgeObject", function (): void {
   describe("Invalid input", function (): void {
-    [
-      null,
-      0,
-      7,
-      true,
-      false,
-      Symbol("This just shouldn‘t work."),
-      Number.POSITIVE_INFINITY,
-      Number.NaN,
-      "",
-      "Have a nice day!",
-    ].forEach((input): void => {
-      it(
-        typeof input === "symbol" ? "Symbol" : JSON.stringify(input),
-        function ({ expect }): void {
-          expect(
-            bridgeObject(input),
-            "Null should be returned for invalid input.",
-          ).toBeNull();
-        },
-      );
+    it.for(
+      [
+        null,
+        0,
+        7,
+        true,
+        false,
+        Symbol("This just shouldn‘t work."),
+        Number.POSITIVE_INFINITY,
+        Number.NaN,
+        "",
+        "Have a nice day!",
+      ].map((input) => ({
+        title: `${
+          typeof input === "symbol" ? "Symbol" : JSON.stringify(input)
+        }`,
+        input,
+      })),
+    )("$title", function ({ input }, { expect }): void {
+      expect(
+        bridgeObject(input),
+        "Null should be returned for invalid input.",
+      ).toBeNull();
     });
   });
 
@@ -35,8 +37,9 @@ describe("bridgeObject", function (): void {
       const object = {};
       let bridgedObject: {};
 
-      it("Bridge the object", function (): void {
+      it("Bridge the object", function ({ expect }): void {
         bridgedObject = bridgeObject(object);
+        expect(bridgedObject).toBeDefined();
       });
 
       it("Bridged object shouldn‘t equal the original", function ({
@@ -72,8 +75,9 @@ describe("bridgeObject", function (): void {
       };
       let bridgedObject: typeof object;
 
-      it("Bridge the object", function (): void {
+      it("Bridge the object", function ({ expect }): void {
         bridgedObject = bridgeObject(object);
+        expect(bridgedObject).toBeDefined();
       });
 
       it("Bridged object shouldn‘t equal the original", function ({

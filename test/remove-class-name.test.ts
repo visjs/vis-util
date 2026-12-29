@@ -10,13 +10,14 @@ describe("removeClassName", function (): void {
     { input: "class-1 class-2", classes: "class-2", expected: "class-1" },
   ];
 
-  inputs.forEach(({ input, classes, expected }): void => {
-    it(`${input} - ${classes} = ${expected}`, function ({ expect }): void {
+  it.for(inputs)(
+    "$input - $classes = $expected",
+    function ({ input, classes, expected }, { expect }): void {
       const elem = { className: input };
 
       removeClassName(elem as any, classes);
 
       expect(elem.className).toBe(expected);
-    });
-  });
+    },
+  );
 });
