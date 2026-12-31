@@ -328,6 +328,30 @@ describe("deepObjectAssign", function (): void {
     });
   });
 
+  it("should replace a record with a cloned Date", function ({ expect }): void {
+    const target: { start: Date | { year: number } } = {
+      start: { year: 2024 },
+    };
+    const date = new Date(0);
+
+    deepObjectAssign(target, { start: date });
+
+    expect(target.start).toStrictEqual(date);
+    expect(target.start).not.toBe(date);
+  });
+
+  it("should replace a Date with a record", function ({ expect }): void {
+    const date = new Date(0);
+    const target: { start: Date | { year: number } } = { start: date };
+    const record = { year: 2024 };
+
+    deepObjectAssign(target, { start: record });
+
+    expect(target.start).toStrictEqual(record);
+    expect(target.start).not.toBe(record);
+    expect(date).not.toHaveProperty("year");
+  });
+
   it("should handle Date objects", function ({ expect }): void {
     const date = new Date(0);
     const date2 = new Date(50000);

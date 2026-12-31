@@ -87,7 +87,9 @@ function deepObjectAssignNonentry(...values: readonly any[]): any {
       typeof a[prop] === "object" &&
       typeof b[prop] === "object" &&
       !Array.isArray(a[prop]) &&
-      !Array.isArray(b[prop])
+      !Array.isArray(b[prop]) &&
+      // A Date can only be updated in place from another Date.
+      a[prop] instanceof Date === b[prop] instanceof Date
     ) {
       a[prop] = deepObjectAssignNonentry(a[prop], b[prop]);
     } else {
