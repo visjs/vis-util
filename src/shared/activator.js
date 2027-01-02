@@ -13,6 +13,8 @@ import { Hammer } from "./hammer.js";
  * @class Activator
  */
 export function Activator(container) {
+  Emitter(this);
+
   this._cleanupQueue = [];
 
   this.active = false;
@@ -78,9 +80,6 @@ export function Activator(container) {
     }
   };
 }
-
-// turn into an event emitter
-Emitter(Activator.prototype);
 
 // The currently active activator
 Activator.current = null;
